@@ -12,12 +12,12 @@
 
 #include "philo.h"
 
-long	get_time_ms(void)
+long	get_time_us(void)
 {
 	struct timeval	time;
 
 	gettimeofday(&time, NULL);
-	return (time.tv_sec * 1000L + time.tv_usec / 1000L);
+	return (time.tv_sec * 1000000L + time.tv_usec);
 }
 
 int	is_stopped(t_table *table)
@@ -35,14 +35,14 @@ void	precise_sleep(t_table *table, long duration)
 	long	start;
 	long	remaining;
 
-	start = get_time_ms();
+	start = get_time_us();
 	while (!is_stopped(table))
 	{
-		remaining = duration - (get_time_ms() - start);
+		remaining = duration * 1000L - (get_time_us() - start);
 		if (remaining <= 0)
 			break ;
-		if (remaining > 2)
-			usleep(500);
+		if (remaining > 2000)
+			usleep(1000);
 		else
 			usleep(100);
 	}

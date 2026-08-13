@@ -72,7 +72,7 @@ int	begin_meal(t_philo *philo)
 		pthread_mutex_unlock(&table->state_lock);
 		return (0);
 	}
-	philo->last_meal = get_time_ms();
+	philo->last_meal = get_time_us();
 	pthread_mutex_unlock(&table->state_lock);
 	print_status(philo, "is eating");
 	return (1);

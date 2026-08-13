@@ -4,8 +4,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
 RM = rm -f
 
-SRCS = main.c parse.c init.c cleanup.c time.c log.c start.c \
-	monitor.c meal.c cycle.c routine.c
+SRCS = main.c parse.c init.c destroy.c time.c output.c simulation.c \
+	monitor.c meal.c meal_state.c routine.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

@@ -19,7 +19,8 @@ static int	find_dead_philosopher(t_table *table, long now)
 	index = 0;
 	while (index < table->count)
 	{
-		if (now - table->philos[index].last_meal >= table->time_to_die)
+		if (now - table->philos[index].last_meal
+			>= table->time_to_die * 1000L)
 			return (index);
 		index++;
 	}
@@ -37,14 +38,14 @@ void	monitor_simulation(t_table *table)
 		pthread_mutex_lock(&table->state_lock);
 		if (table->stopped)
 			return ((void)pthread_mutex_unlock(&table->state_lock));
-		now = get_time_ms();
+		now = get_time_us();
 		dead = find_dead_philosopher(table, now);
 		if (dead >= 0)
 			table->stopped = 1;
-		timestamp = now - table->start_time;
+		timestamp = (now - table->start_time) / 1000L;
 		pthread_mutex_unlock(&table->state_lock);
 		if (dead >= 0)
 			return (print_death(table, dead + 1, timestamp));
-		usleep(200);
+		usleep(500);
 	}
 }

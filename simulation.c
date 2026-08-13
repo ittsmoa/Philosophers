@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   start.c                                            :+:      :+:    :+:   */
+/*   simulation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xmoa <xmoa@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: moatieh <moatieh@student.42amman.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/30 00:00:00 by xmoa              #+#    #+#             */
-/*   Updated: 2026/07/30 00:00:00 by xmoa             ###   ########.fr       */
+/*   Created: 2026/08/12 18:24:02 by moatieh           #+#    #+#             */
+/*   Updated: 2026/08/12 21:39:24 by moatieh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static void	begin_simulation(t_table *table)
 	int	index;
 
 	pthread_mutex_lock(&table->state_lock);
-	table->start_time = get_time_ms();
+	table->start_time = get_time_us();
 	index = 0;
 	while (index < table->count)
 	{
@@ -71,6 +71,8 @@ int	run_simulation(t_table *table)
 	int	index;
 
 	index = 0;
+
+	    
 	while (index < table->count)
 	{
 		if (pthread_create(&table->philos[index].thread, NULL,

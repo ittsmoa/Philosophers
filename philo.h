@@ -58,7 +58,7 @@ int		run_simulation(t_table *table);
 void	*philosopher_routine(void *argument);
 void	monitor_simulation(t_table *table);
 
-long	get_time_ms(void);
+long	get_time_us(void);
 int		is_stopped(t_table *table);
 void	precise_sleep(t_table *table, long duration);
 void	print_status(t_philo *philo, char *message);
