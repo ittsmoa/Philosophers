@@ -6,7 +6,7 @@
 /*   By: moatieh <moatieh@student.42amman.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 18:24:02 by moatieh           #+#    #+#             */
-/*   Updated: 2026/08/12 21:39:24 by moatieh          ###   ########.fr       */
+/*   Updated: 2026/08/13 18:26:42 by moatieh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,6 @@ int	run_simulation(t_table *table)
 	int	index;
 
 	index = 0;
-
-	    
 	while (index < table->count)
 	{
 		if (pthread_create(&table->philos[index].thread, NULL,

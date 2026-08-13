@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   monitor.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xmoa <xmoa@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: moatieh <moatieh@student.42amman.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 00:00:00 by xmoa              #+#    #+#             */
-/*   Updated: 2026/07/30 00:00:00 by xmoa             ###   ########.fr       */
+/*   Updated: 2026/08/13 19:13:20 by moatieh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,10 @@ void	monitor_simulation(t_table *table)
 	{
 		pthread_mutex_lock(&table->state_lock);
 		if (table->stopped)
-			return ((void)pthread_mutex_unlock(&table->state_lock));
+		{
+			(void)pthread_mutex_unlock(&table->state_lock);
+			return ;
+		}
 		now = get_time_us();
 		dead = find_dead_philosopher(table, now);
 		if (dead >= 0)

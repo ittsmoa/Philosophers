@@ -6,7 +6,7 @@
 /*   By: moatieh <moatieh@student.42amman.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 00:00:00 by xmoa              #+#    #+#             */
-/*   Updated: 2026/08/12 22:51:18 by moatieh          ###   ########.fr       */
+/*   Updated: 2026/08/13 19:30:55 by moatieh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,11 @@ int	init_table(t_table *table)
 	if (allocate_arrays(table) != 0)
 		return (1);
 	if (init_shared_mutexes(table) != 0)
-		return (free(table->forks), free(table->philos), 1);
+	{
+		free(table->forks);
+		free(table->philos);
+		return (1);
+	}
 	if (init_forks(table) != 0)
 	{
 		pthread_mutex_destroy(&table->print_lock);

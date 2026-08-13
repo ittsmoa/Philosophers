@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   meal.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xmoa <xmoa@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: moatieh <moatieh@student.42amman.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 00:00:00 by xmoa              #+#    #+#             */
-/*   Updated: 2026/07/30 00:00:00 by xmoa             ###   ########.fr       */
+/*   Updated: 2026/08/13 18:23:01 by moatieh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,10 @@ int	take_forks(t_philo *philo)
 	if (!lock_fork(philo, first))
 		return (0);
 	if (!lock_fork(philo, second))
-		return (pthread_mutex_unlock(first), 0);
+	{
+		pthread_mutex_unlock(first);
+		return (0);
+	}
 	return (1);
 }
 
